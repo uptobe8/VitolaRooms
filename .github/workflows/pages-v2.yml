@@ -46,7 +46,7 @@ jobs:
           git archive HEAD .nojekyll 404.html 404 _next acceso-inversor aviso-legal como-funciona contacto dashboard documentos faq favicon fonts gestion-integral images index.html index.txt oportunidades politica-de-cookies politica-de-privacidad rentabilidad robots.txt sitemap.xml sobre-vitola-rooms terminos-de-inversion | tar -xf - -C /tmp/pages
           mkdir /tmp/pages/v2
           cp -a v2/index.html v2/web /tmp/pages/v2/
-          git diff --exit-code 8486379192eb65f6138b48f9053b3fc995e7aa9d -- . ':!.github/workflows/pages.yml' ':!.github/workflows/pages-v2.yml' ':!_v2_transfer' ':!v2'
+          git diff --exit-code 8486379192eb65f6138b48f9053b3fc995e7aa9d -- . ':(exclude).github/workflows/pages.yml' ':(exclude).github/workflows/pages-v2.yml' ':(exclude)_v2_transfer' ':(exclude)v2'
           cmp index.html /tmp/pages/index.html
           cmp v2/index.html /tmp/pages/v2/index.html
           cmp v2/web/sitio.js /tmp/pages/v2/web/sitio.js
