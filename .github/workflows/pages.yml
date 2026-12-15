@@ -1,0 +1,74 @@
+name: Compilar y publicar Vitola Rooms
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: vitola-rooms-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover original source archive
+        run: |
+          if [ -d _transfer ]; then
+            cat _transfer/*.part > /tmp/vitola.zip
+            echo "e4d72c9efee2986ec91375741f59597b8a49da4f67d7df58c9b6d454f3899184  /tmp/vitola.zip" | sha256sum -c -
+            unzip -q -o /tmp/vitola.zip
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Adapt only server features for Pages
+        run: |
+          python3 scripts/prepare-pages.py
+          for f in src/app/robots.ts src/app/sitemap.ts; do
+            printf '\nexport const dynamic = "force-static"\n' >> "$f"
+          done
+      - run: npx tsx scripts/build-documents.ts
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://uptobe8.github.io/VitolaRooms/
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Verify static output
+        run: |
+          test -s out/index.html
+          test -s out/oportunidades/index.html
+          test -s out/rentabilidad/index.html
+          test -s out/dashboard/index.html
+          test -d out/_next/static
+          test -s out/images/properties/chamberi-central/salon.webp
+          test "$(find out/documentos -name '*.pdf' | wc -l)" -eq 42
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+      - name: Store original project and static site in repository
+        run: |
+          if [ -d _transfer ]; then
+            git rm -r _transfer
+            unzip -q -o /tmp/vitola.zip
+          fi
+          cp -a out/. .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git add -f .nojekyll _next
+          if ! git diff --cached --quiet; then git commit -m 'Publicar fuente original y compilación estática de Vitola Rooms'; git push origin HEAD:main; fi
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
