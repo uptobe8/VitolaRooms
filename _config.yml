@@ -1,0 +1,15 @@
+include:
+  - _next
+exclude:
+  - src
+  - public
+  - scripts
+  - tests
+  - node_modules
+  - package.json
+  - package-lock.json
+  - next.config.ts
+  - tsconfig.json
+  - eslint.config.mjs
+  - postcss.config.mjs
+  - README.md
