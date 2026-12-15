@@ -1,0 +1,30 @@
+:root {
+  --ink: #0B1714;
+  --deep: #10231C;
+  --pine: #152B23;
+  --lime: #CDF36C;
+  --sage: #68B87A;
+  --paper: #F4F5EF;
+  --ivory:#faf9f5;
+  --surface:#fffefa;
+  --stone:#edece4;
+  --accent:#315a1b;
+  --muted:#47574f;
+  --dim:#58675d;
+  --line:rgb(21 43 35 / .17);
+  --soft:rgb(21 43 35 / .055);
+  --ink-secondary: rgb(11 23 20 / 0.72);
+  --gutter: clamp(24px, 5.55vw, 108px);
+  --max-width: 1540px;
+  --header: clamp(70px, 4.8vw, 92px);
+  --space: clamp(68px, 6.2vw, 108px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 16px;
+  --heading: clamp(38px, 3.25vw, 58px);
+}
+@media (max-width:1000px){
+  :root { --header: 78px; --gutter: 5vw; --radius: 14px; }
+}
+@media (max-width:640px){
+  :root { --header: 68px; --gutter: clamp(18px, 5.35vw, 28px); --heading:clamp(35px, 9.4vw, 48px); --space:66px; --radius:12px; }
+}
