@@ -15,10 +15,6 @@ npm run dev
 
 Abre [localhost:3000](http://localhost:3000). Para producción con servidor Node usa `npm run build` y luego `npm start`.
 
-## Experiencia arquitectónica
-
-El hero conserva la comparación original/final, incorpora estados de acabados y amueblamiento, un despiece interactivo y una perspectiva calculada sobre una malla de profundidad fotográfica. La perspectiva es de ángulo limitado: no equivale a un levantamiento arquitectónico ni a un modelo fotorrealista navegable de 360 grados. Se renderiza mediante WebGL y tiene una alternativa de malla Canvas 2D; el plano 3D independiente conserva la exploración tridimensional libre. Los recursos son locales y las visualizaciones son conceptuales.
-
 ## Configuración
 
 - Define `NEXT_PUBLIC_SITE_URL` con el dominio definitivo antes de compilar. Consulta `.env.example`.
