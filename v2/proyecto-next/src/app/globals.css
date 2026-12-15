@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/header.css";
+@import "../styles/hero.css";
+@import "../styles/properties.css";
+@import "../styles/investor.css";
+@import "../styles/forms.css";
+@import "../styles/editorial.css";
+@import "../styles/simulator.css";
+@import "../styles/listing.css";
+@import "../styles/gallery.css";
+@import "../styles/plan.css";
+@import "../styles/home.css";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-deep: var(--deep);
+  --color-pine: var(--pine);
+  --color-lime: var(--accent);
+  --color-sage: var(--sage);
+  --color-paper: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-manrope), Arial, sans-serif;
+
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after {scroll-behavior:auto!important; transition-duration:0.01ms!important; animation-duration:0.01ms!important; animation-iteration-count:1!important;}
+}
