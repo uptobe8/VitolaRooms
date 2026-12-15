@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es" data-page="/">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F4F5EF">
+<title>Inicio · Vitola Rooms</title>
+<link rel="icon" href="./web/favicon/vitola.svg">
+<link rel="stylesheet" href="./web/sitio.css">
+<script defer src="./web/sitio.js"></script></head>
+<body><style>
+#vitola .hero{display:none}
+#story{height:245svh;position:relative;background:#faf9f5}
+#story .hero{position:sticky;top:0;overflow:hidden}
+#story .construction{touch-action:pan-y;perspective:1150px}
+#story .render-stack{transform-style:preserve-3d;will-change:transform;filter:none}
+#story .existing-render{filter:drop-shadow(0 16px 14px #432d203d)}
+#story .finished-render{transition:none;transform-style:preserve-3d}
+#story .cut-grip{transition:none}
+#story .piece{position:absolute;inset:0;will-change:transform}
+.piece:after{content:"";position:absolute;inset:0;transform:scaleX(-1);background:url(./web/images/interiors/maqueta.webp) center 108.9%/100% 178.6% no-repeat;clip-path:polygon(.7% 41.5%,14.2% 2.2%,18.9% 4%,19.5% 2.2%,94.3% 30.9%,93.1% 40%,98% 41.8%,89.5% 92.4%,86.4% 97%,27% 76.4%,26.8% 71%,4.3% 62.3%,3.8% 53.8%,4.5% 52.3%,1.7% 51%)}
+#story .finished-render>div{background:none;transform:none;clip-path:none}
+#story .hero-figures{z-index:3}
+#story .build-steps{z-index:5}
+#story .hero-intro{z-index:4}
+#story .view-model{z-index:5}
+#story .hero-room{isolation:isolate}
+#story .hero-intro h1{pointer-events:none}
+#story .switch{position:absolute;bottom:3%;right:2%;display:flex;align-items:center;gap:3px;background:#fffdf6de;padding:4px;border-radius:26px;box-shadow:0 3px 20px #41271315;z-index:6}
+.switch button{border-radius:24px;padding:8px 14px;font-size:12px;font-weight:720}
+.switch button[aria-pressed=true]{background:#cdf36c}
+#story .stage-hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;font-weight:700;display:flex;gap:10px;align-items:center;text-transform:uppercase}
+#story .stage-hint b{font-size:19px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+#story .hero-figures strong{font-variant-numeric:tabular-nums}
+#story .hero-figures>div{animation:appear .6s both}
+#story .hero-figures>div:nth-child(2){animation-delay:.09s}
+#story .hero-figures>div:nth-child(3){animation-delay:.18s}
+#story .hero-figures>div:nth-child(4){animation-delay:.27s}
+@keyframes appear{from{transform:translateY(15px);opacity:0}}
+#story .film{display:none}
+#story.cinema .hero-room{background:#f7f3e9}
+#story.cinema .construction{inset:0;position:absolute;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
+.cinema .render-stack{display:none}
+#story.cinema .film{display:block;position:absolute;inset:0;overflow:hidden}
+.film>div{position:absolute;inset:-3%;background-size:cover;background-position:center 55%;will-change:transform}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#faf7f0 1%,#faf7f0f7 18%,#faf7f0cf 33%,transparent 61%),linear-gradient(0deg,#f6f1e9 0%,#faf7f0e0 9%,transparent 32%)}
+#story.cinema .hero-intro{top:43%}
+#story.cinema .hero-intro h1{font-size:4.15vw;letter-spacing:-.06em}
+#story.cinema .hero-figures>div{background:#fffef1e3}
+#story.cinema .hero-figures a{background:#fffdf2e8;padding:6px;border-radius:12px}
+#story.cinema .build-steps{top:82%;left:4%;width:92%}
+#story.cinema .cut-grip:before{height:70vw}
+#story.cinema .view-model{top:auto;bottom:3%;left:10%}
+#story.cinema .construction input{width:100%;height:79%;top:1%}
+#story .cut-grip span{border-color:#315a1b}
+#story .scan{position:absolute;inset:0;pointer-events:none;opacity:0}
+#story .scan path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:8 5;filter:drop-shadow(0 1px 2px #224)}
+#story .hero-room .hero-intro .eyebrow{white-space:nowrap}
+#story .hero-room .construction input{display:block}
+#story .build-steps:after{content:"";left:10%;width:var(--bar);position:absolute;height:2px;top:10px;background:#537b27;z-index:-1}
+#story .build-steps button.done i{background:#68913c}
+#story .hero-figures a{font-size:max(11px,.81vw)}
+@media(max-width:850px){
+#story{height:auto}
+#story .hero{position:relative}
+#story .switch{position:relative;inset:auto;order:5;margin:12px auto 0}
+#story .stage-hint{display:none}
+#story .hero-room{padding-bottom:18px}
+#story .build-steps:after{top:7px}
+#story.cinema .hero-intro{top:auto}
+#story.cinema .hero-intro h1{font-size:min(9vw,59px)}
+#story.cinema .construction{position:relative;height:min(65vw,420px);margin:18px auto}
+#story.cinema .build-steps,#story.cinema .view-model{inset:auto}
+#story.cinema .film:after{background:linear-gradient(#f7f3e9,transparent 11% 89%,#f7f3e9)}
+#story.cinema .cut-grip:before{height:60vw}
+#story .view-model{margin-inline:20%;white-space:nowrap}
+#story .claims{padding-top:18px}
+#story .build-steps button{font-size:clamp(9px,2.24vw,13px)}
+}
+</style>
+<div id="story"></div>
+<script>
+addEventListener('DOMContentLoaded',function boot(){
+ const old=document.querySelector('#vitola .hero')
+ if(!old){requestAnimationFrame(boot);return}
+ const host=document.querySelector('#story')
+ host.append(old.cloneNode(true))
+ const q=s=>host.querySelector(s),all=s=>[...host.querySelectorAll(s)]
+ const room=q('.hero-room'),model=q('.construction'),stack=q('.render-stack'),final=q('.finished-render'),slider=q('input'),grip=q('.cut-grip')
+ q('.work-layers').remove()
+ final.innerHTML=''
+ const masks=['0,0 34,0 41,53 0,68','34,0 51,0 59,47 41,53','51,0 68,0 77,40 59,47','68,0 100,0 100,32 77,40','0,68 41,53 59,47 60,100 0,100','59,47 77,40 100,32 100,100 60,100']
+ const pieces=masks.map((m,i)=>{const a=document.createElement('section');a.className='piece';a.style.clipPath='polygon('+m.split(' ').map(s=>s.split(',').join('% ')+'%').join(',')+')';final.append(a);return a})
+ model.insertAdjacentHTML('afterbegin','<div class="film"></div>')
+ const frames=['antes','obra','salon'].map(name=>{const a=document.createElement('div');a.style.backgroundImage='url(./web/images/properties/chamberi-central/'+name+'.webp)';q('.film').append(a);return a})
+ stack.insertAdjacentHTML('beforeend','<svg class="scan" viewBox="0 0 1122 785"><path d="M66 248L958 19L1109 327L147 580Z M745 78L846 315M563 132L642 368M380 178L448 409"/></svg>')
+ room.insertAdjacentHTML('beforeend','<div class="stage-hint"><b>↓</b> Desliza para transformar</div><div class="switch"><button>Maqueta</button><button>Interior</button></div>')
+ const steps=all('.build-steps button'),modes=all('.switch button'),stats=all('.hero-figures strong'),link=q('.hero-figures a'),view=q('.view-model'),title=q('h1'),eyebrow=q('.eyebrow'),initial=title.innerHTML,original=eyebrow.innerHTML
+ const clamp=v=>Math.min(1,Math.max(0,v)),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let mode=0,t=1,cut=36,raf=0,parX=0,parY=0,last=-1,manual=false,previous=0
+ function paint(){
+ const phase=Math.round(t*4),f=clamp((t-.37)/.63),left=Math.max(4,Math.min(96,cut))
+ model.style.setProperty('--split',left+'%')
+ slider.value=Math.round(clamp(cut/100)*100)
+ slider.setAttribute('aria-valuetext',Math.round(100-clamp(cut/100)*100)+' % transformado')
+ grip.style.opacity=cut<0||cut>100?'.45':'1'
+ final.style.clipPath='polygon('+(cut+10)+'% 0,120% 0,120% 100%,'+(cut-10)+'% 100%)'
+ q('.scan').style.opacity=Math.max(0,1-Math.abs(t-.25)*5)
+ stack.style.transform='rotateX('+(parY+Math.sin(t*Math.PI)*9)+'deg) rotateY('+(parX+Math.sin(t*Math.PI)*-8)+'deg) scale('+(1+.055*Math.sin(t*Math.PI))+')'
+ pieces.forEach((a,i)=>{let r=1-clamp(f*2.35-(5-i)*.27);a.style.opacity=1-r*r;a.style.transform='translate3d('+((i%4-1.5)*r*7)+'%,'+(-r*22)+'%,'+(r*110)+'px) rotateY('+(r*12)+'deg)'})
+ frames.forEach((a,i)=>{let x=i===2?cut:i===1?110-125*clamp((t-.16)*3.1):-20;a.style.clipPath='polygon('+(x+6)+'% 0,120% 0,120% 100%,'+(x-6)+'% 100%)';a.style.transform='translate('+parX*.4+'%,'+parY*.35+'%) scale('+(1+.075*Math.sin(Math.PI*t))+')'})
+ q('.build-steps').style.setProperty('--bar',80*t+'%')
+ if(phase!==last){last=phase;steps.forEach((b,i)=>{b.setAttribute('aria-pressed',i===phase);b.classList.toggle('done',i<phase)});if(!mode)view.href='./web/transformacion.html?fase='+phase+'#modelo'}
+ }
+ function animate(to,end){cancelAnimationFrame(raf);const a=t,b=cut,start=performance.now(),duration=reduced?1:550+Math.abs(to-t)*1200
+ function run(now){let k=clamp((now-start)/duration);k=k*k*(3-2*k);t=a+(to-a)*k;cut=b+(end-b)*k;paint();if(k<1)raf=requestAnimationFrame(run)}raf=requestAnimationFrame(run)}
+ function choose(i){manual=true;animate(i/4,[112,112,mode?110:-12,mode?58:-12,-12][i])}
+ steps.forEach((b,i)=>b.onclick=()=>choose(i))
+ slider.oninput=()=>{cancelAnimationFrame(raf);manual=true;t=1;cut=+slider.value;if(cut===0)cut=-12;if(cut===100)cut=112;paint()}
+ function setMode(m){
+ mode=m;last=-1;host.classList.toggle('cinema',!!m);modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+ title.innerHTML=m?'Una vivienda.<br>Otra forma de<br><mark>invertir.</mark>':initial
+ eyebrow.innerHTML=m?'Madrid · Chamberí Central':original
+ const vals=m?['6','7,8 %<small> anual</small>','3.900 €','95 %']:['4','7,2 %<small> anual</small>','2.160 €','92 %']
+ stats.forEach((el,i)=>el.innerHTML=vals[i])
+ link.textContent='Simulación · '+(m?'Chamberí Central':'Málaga Centro')+' ↗'
+ link.href='./web/rentabilidad.html?inmueble='+(m?'chamberi-central':'malaga-centro')+'#simulador'
+ view.lastChild.textContent=m?'Visitar estancias':'Explorar en 3D';if(m)view.href='./web/experiencias.html'
+ cancelAnimationFrame(raf);t=1;cut=m?54:36;paint()
+ }
+ modes.forEach((b,i)=>b.onclick=()=>{setMode(i);localStorageSafe(i);manual=true})
+ function localStorageSafe(i){try{if(i!=null)localStorage.setItem('vitola-portada',i);return +localStorage.getItem('vitola-portada')===1?1:0}catch{return 0}}
+ setMode(location.hash==='#interior'?1:location.hash==='#maqueta'?0:localStorageSafe())
+ if(!reduced){room.onpointermove=e=>{if(e.pointerType!=='mouse'||e.buttons)return;parX=(e.clientX/innerWidth-.5)*6;parY=(.5-e.clientY/innerHeight)*4;paint()};room.onpointerleave=()=>{parX=parY=0;paint()}}
+ let y=0
+ addEventListener('scroll',()=>{let span=host.offsetHeight-q('.hero').offsetHeight;if(span<10||scrollY>span+60)return
+ const p=clamp(scrollY/span);if(manual){y=previous;manual=false}
+ previous=p;cancelAnimationFrame(raf)
+ if(p<.19){t=1;cut=(mode?54:36)+(112-(mode?54:36))*p/.19}
+ else{t=clamp((p-.19)/.81);cut=mode?112-124*clamp((t-.48)/.52):112-124*clamp((t-.28)/.14)}
+ paint()},{passive:true})
+ let sx=0
+ model.addEventListener('wheel',e=>{if(innerWidth>850||e.ctrlKey)return;const d=Math.sign(e.deltaY),n=last+d;if(n<0||n>4)return;e.preventDefault();if(performance.now()-sx>420){sx=performance.now();choose(n)}},{passive:false})
+})
+</script>
+<div id="vitola"></div><noscript>Activa JavaScript para explorar las viviendas y utilizar el simulador.</noscript></body></html>
