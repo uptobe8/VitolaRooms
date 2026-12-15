@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import Link from "next/link"
 import { ArrowUpRight, ArrowRight, Building2, CircleDollarSign, ChartNoAxesCombined, DoorOpen, MapPin, Wallet } from "lucide-react"
 import { portfolio, paymentDate, totalEstimated, dashboardDetail, totalCapital, lastMonth, type Holding } from "@/data/portfolio"

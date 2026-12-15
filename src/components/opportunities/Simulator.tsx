@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { useState } from "react"
 import { ChevronDown, Info, SlidersHorizontal } from "lucide-react"
 import { Eyebrow, TextLink } from "@/components/ui/Elements"
@@ -33,7 +33,7 @@ export default function Simulator({initial}:{initial?:string}){
     if(!target)return
     setSlug(id)
     setAmount(String(Math.max(target.minimum,Math.min(projection(target).capital,Number(amount)||0))))
-    window.history.replaceState(null,"","/rentabilidad?inmueble="+id+"#simulador")
+    window.history.replaceState(null,"","/VitolaRooms/rentabilidad/?inmueble="+id+"#simulador")
   }
   return <>
     <section className="wrap simulation" id="simulador" aria-label="Simulador de inversión">

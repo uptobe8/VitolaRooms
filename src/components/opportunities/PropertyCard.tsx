@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import Link from "next/link"
 import { ArrowUpRight, MapPin, BedDouble, Scan } from "lucide-react"
 import { picture, detailPath, type Property } from "@/data/properties"

@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ArrowDown, ArrowUpRight, BedDouble, CirclePlay, MapPin, Pause, Play, RotateCcw, TrendingUp, Wallet } from "lucide-react"

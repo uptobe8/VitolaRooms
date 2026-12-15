@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { ChevronsLeftRight } from "lucide-react"
 import { picture, type Property } from "@/data/properties"
 

@@ -37,7 +37,7 @@ export default function ContactForm({home,initial}:{home:string,initial:Interest
     const payload={inmueble:"",rango:"Sin definir",...Object.fromEntries(data),consentimiento:data.has("consentimiento")}
     setBusy(true);setFailure("");setErrors({})
     try{
-      const response=await fetch("/api/contacto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+      const response=new Response(JSON.stringify({message:"Formulario no operativo en esta demostración estática."}),{status:503,headers:{"Content-Type":"application/json"}})
       const result=await response.json()
       if(!response.ok||!result.referencia){
         setFailure(result.message||"No se pudo registrar la consulta.")
@@ -96,7 +96,8 @@ export default function ContactForm({home,initial}:{home:string,initial:Interest
       </label>
       {error("consentimiento")}
     </div>
+    <p className="fine-print wide-field" role="status">Formulario no operativo en esta demostración estática. No se envían ni guardan datos.</p>
     {failure&&<p role="alert" className="form-error wide-field">{failure}</p>}
-    <button type="submit" className="btn primary wide-field" disabled={busy}>{busy?<>Enviando…<LoaderCircle className="animate-spin"/></>:<>Enviar consulta<ArrowUpRight/></>}</button>
+    <button type="submit" className="btn primary wide-field" disabled={true}>{busy?<>Enviando…<LoaderCircle className="animate-spin"/></>:<>Enviar consulta<ArrowUpRight/></>}</button>
   </form>
 }

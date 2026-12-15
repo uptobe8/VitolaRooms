@@ -8,7 +8,7 @@ import { navigation, company } from "@/content/nav"
 import { Brand } from "@/components/ui/Brand"
 
 export default function Header(){
-  const path = usePathname()
+  const path = (usePathname().replace(/\/$/, "") || "/")
   const [more,setMore]=useState(false)
   const [scrolled,setScrolled]=useState(false)
   const [mobile,setMobile]=useState(false)

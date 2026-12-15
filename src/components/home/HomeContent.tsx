@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { ChartNoAxesCombined, FileCheck2, HandCoins, KeyRound, Layers, MapPinned, ShieldCheck } from "lucide-react"
 import { ButtonLink, Closing, Eyebrow, SectionHead, TextLink } from "@/components/ui/Elements"
 import { Counter, Reveal } from "@/components/ui/Motion"

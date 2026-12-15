@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { Building2, Ruler, FileCheck2 } from "lucide-react"
 import { Closing, Eyebrow, TextLink } from "@/components/ui/Elements"
 import Editorial from "@/components/ui/Editorial"

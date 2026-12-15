@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation"
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { Breadcrumbs,TextLink } from "@/components/ui/Elements"
 import { Metrics } from "@/components/dashboard/Modules"
 import IncomeChart from "@/components/dashboard/IncomeChart"
 import Documents from "@/components/ui/Documents"
 import { Figures } from "@/components/opportunities/EconomicTables"
-import { investorDocs, findHolding, paymentDate } from "@/data/portfolio"
+import { investorDocs, findHolding, paymentDate, portfolio } from "@/data/portfolio"
 import { detailPath, picture } from "@/data/properties"
 import { money,pct } from "@/lib/format"
 
+export function generateStaticParams(){return portfolio.map(h=>({slug:h.p.slug}))}
 type Props={params:Promise<{slug:string}>}
 export async function generateMetadata({params}:Props){
   return {title:findHolding((await params).slug)?.p.name||"Propiedad"}

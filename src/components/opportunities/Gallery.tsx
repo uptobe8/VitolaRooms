@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { useState, useRef } from "react"
 import { ArrowLeft, ArrowRight, Expand, Images, X } from "lucide-react"
 import { gallery,picture,type Property } from "@/data/properties"

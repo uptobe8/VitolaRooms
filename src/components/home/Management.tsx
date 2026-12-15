@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import Image from "@/components/ui/PagesImage"
 import { useState } from "react"
 import { services } from "@/content/process"
 import { two } from "@/lib/format"

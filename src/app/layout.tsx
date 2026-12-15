@@ -11,7 +11,7 @@ const serif = localFont({src:"../../node_modules/@fontsource/instrument-serif/fi
 export const metadata:Metadata = {
   metadataBase:baseUrl, title:{default:"Vitola Rooms · Inversión inmobiliaria por participaciones",template:"%s · Vitola Rooms"},
   description,
-  icons:{icon:"/favicon/vitola.svg"},
+  icons:{icon:"/VitolaRooms/favicon/vitola.svg"},
   applicationName:"Vitola Rooms"
 }
 export const viewport:Viewport = { themeColor:"#0B1714", colorScheme:"dark" }

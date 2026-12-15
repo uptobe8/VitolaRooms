@@ -7,7 +7,7 @@ import { navigation, company, legal } from "@/content/nav"
 import { Brand } from "@/components/ui/Brand"
 
 export default function Footer() {
-  const pathname = usePathname()
+  const pathname = (usePathname().replace(/\/$/, "") || "/")
   if(pathname.startsWith("/dashboard"))return null
   return <footer className="site-footer">
     <div className="wrap">

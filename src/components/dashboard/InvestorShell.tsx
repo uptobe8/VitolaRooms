@@ -32,7 +32,7 @@ export default function InvestorShell({children}:{children:ReactNode}){
   const [profile,setProfile]=useState(initialProfile)
   const [menuOpened,openMenu]=useState(false)
   const modal=useRef<HTMLDialogElement>(null)
-  const path=usePathname()
+  const path=(usePathname().replace(/\/$/, "") || "/")
   useEffect(()=>{
     try{
       const data=JSON.parse(sessionStorage.getItem(localProfile)||"null")
@@ -63,7 +63,7 @@ export default function InvestorShell({children}:{children:ReactNode}){
     </nav>
     <div className="sidebar-bottom">
       <Link href="/oportunidades"><ArrowUpRight/>Ver oportunidades</Link>
-      <form method="post" action="/api/demo?salir=1" onSubmit={logout}><button type="submit"><LogOut/>Cerrar sesión</button></form>
+      <Link href="/acceso-inversor" onClick={logout}><LogOut/>Cerrar sesión</Link>
     </div>
   </>
   return <InvestorContext.Provider value={{profile,save}}>
