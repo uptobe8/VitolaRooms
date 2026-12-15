@@ -1,0 +1,109 @@
+name: Publicar Vitola Rooms V2 sin modificar V1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_v2_transfer/**'
+      - '.github/workflows/pages-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: vitola-rooms-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and validate original V2
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d _v2_transfer ]; then
+            test ! -e v2
+            cat _v2_transfer/*.part > /tmp/vitola-v2.zip
+            echo "472d104b6b880e7ccf1d3649ded9f29e72c01d1cfac66bc46343fec7ff693132  /tmp/vitola-v2.zip" | sha256sum -c -
+            unzip -tq /tmp/vitola-v2.zip
+            mkdir v2
+            unzip -q /tmp/vitola-v2.zip -d v2
+            test "$(find v2 -type f | wc -l)" -eq 228
+          fi
+          test -s v2/index.html
+          test -s v2/web/sitio.css
+          test -s v2/web/sitio.js
+          test "$(find v2/web/documentos -name '*.pdf' | wc -l)" -eq 18
+          test "$(find v2/web -maxdepth 1 -name '*.html' | wc -l)" -eq 21
+      - name: Copy existing V1 static output byte for byte and append V2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pages
+          git archive HEAD .nojekyll 404.html 404 _next acceso-inversor aviso-legal como-funciona contacto dashboard documentos faq favicon fonts gestion-integral images index.html index.txt oportunidades politica-de-cookies politica-de-privacidad rentabilidad robots.txt sitemap.xml sobre-vitola-rooms terminos-de-inversion | tar -xf - -C /tmp/pages
+          mkdir /tmp/pages/v2
+          cp -a v2/index.html v2/web /tmp/pages/v2/
+          git diff --exit-code 8486379192eb65f6138b48f9053b3fc995e7aa9d -- . ':!.github/workflows/pages.yml' ':!.github/workflows/pages-v2.yml' ':!_v2_transfer' ':!v2'
+          cmp index.html /tmp/pages/index.html
+          cmp v2/index.html /tmp/pages/v2/index.html
+          cmp v2/web/sitio.js /tmp/pages/v2/web/sitio.js
+          test -s /tmp/pages/_next/static/$(ls /tmp/pages/_next/static | head -n 1) || test -d /tmp/pages/_next/static
+      - name: Test V2 references and local HTTP
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          root=Path('/tmp/pages/v2')
+          class Check(HTMLParser):
+              def __init__(self,p):
+                  super().__init__();self.p=p
+              def handle_starttag(self,tag,attrs):
+                  for k,v in attrs:
+                      if k in ('href','src') and v and v.startswith('./'):
+                          target=self.p.parent/urlsplit(v).path
+                          assert target.is_file(),str(target)
+          for p in root.rglob('*.html'):
+              Check(p).feed(p.read_text())
+          print('HTML references verified')
+          PY
+          mkdir -p /tmp/serve
+          ln -s /tmp/pages /tmp/serve/VitolaRooms
+          python3 -m http.server 8765 --directory /tmp/serve >/tmp/vr-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 10); do curl -fsS http://localhost:8765/VitolaRooms/v2/ -o /tmp/check-v2.html && break; sleep 1; done
+          cmp /tmp/check-v2.html v2/index.html
+          curl -fsS http://localhost:8765/VitolaRooms/ -o /tmp/check-v1.html
+          cmp /tmp/check-v1.html index.html
+          curl -fsS http://localhost:8765/VitolaRooms/v2/web/sitio.js -o /tmp/check-v2.js
+          cmp /tmp/check-v2.js v2/web/sitio.js
+      - name: Store original V2 in repository without touching V1
+        run: |
+          if [ -d _v2_transfer ]; then
+            git rm -r _v2_transfer
+            git add -f v2
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Publicar V2 completa en /v2/ y conservar V1'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify live V1 and V2
+        run: |
+          set -euo pipefail
+          for url in https://uptobe8.github.io/VitolaRooms/ https://uptobe8.github.io/VitolaRooms/v2/ https://uptobe8.github.io/VitolaRooms/v2/web/sitio.js https://uptobe8.github.io/VitolaRooms/v2/web/sitio.css https://uptobe8.github.io/VitolaRooms/v2/web/oportunidades.html; do
+            curl --fail --location --retry 12 --retry-delay 5 --retry-all-errors --silent --show-error --output /dev/null --write-out '%{http_code} %{url_effective}\n' "$url"
+          done

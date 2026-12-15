@@ -2,6 +2,11 @@ name: Compilar y publicar Vitola Rooms
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'v2/**'
+      - '_v2_transfer/**'
+      - '.github/workflows/pages-v2.yml'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -47,6 +52,12 @@ jobs:
           test -s out/images/properties/chamberi-central/salon.webp
           test "$(find out/documentos -name '*.pdf' | wc -l)" -eq 42
           touch out/.nojekyll
+      - name: Retain independently published V2
+        run: |
+          if [ -f v2/index.html ]; then
+            mkdir -p out/v2
+            cp -a v2/index.html v2/web out/v2/
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
