@@ -35,7 +35,7 @@ jobs:
           test -s v2/web/sitio.css
           test -s v2/web/sitio.js
           test "$(find v2/web/documentos -name '*.pdf' | wc -l)" -eq 18
-          test "$(find v2/web -maxdepth 1 -name '*.html' | wc -l)" -eq 21
+          test "$(find v2/web -maxdepth 1 -name '*.html' | wc -l)" -eq 22
       - name: Copy existing V1 static output byte for byte and append V2
         shell: bash
         run: |
