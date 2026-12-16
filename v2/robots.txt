@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /VitolaRooms/v4/dashboard/
+Disallow: /VitolaRooms/v4/documentos/
+
+Sitemap: https://uptobe8.github.io/VitolaRooms/v4/sitemap.xml
